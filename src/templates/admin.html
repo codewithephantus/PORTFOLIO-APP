@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+<h1>Admin Panel - Create Post</h1>
+<form method="POST" action="{{ url_for('admin') }}">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.title.label }}<br>
+        {{ form.title(size=64) }}
+    </p>
+    <p>
+        {{ form.content.label }}<br>
+        {{ form.content(rows=10, cols=40) }}
+    </p>
+    <p><input type="submit" value="Create Post" /></p>
+</form>
+{% endblock %}

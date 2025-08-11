@@ -1,0 +1,9 @@
+Flask
+SQLAlchemy
+Flask-Migrate
+Flask-WTF
+Flask-Login
+requests
+pymysql
+bootstrap
+bleach

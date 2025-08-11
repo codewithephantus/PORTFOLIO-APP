@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Home - Portfolio{% endblock %}
+{% block content %}
+<h1>My Portfolio Blog</h1>
+{% for post in posts %}
+    <article>
+        <h2><a href="{{ url_for('post', post_id=post.id) }}">{{ post.title }}</a></h2>
+        <p>By {{ post.username or 'Unknown' }} on {{ post.date_created.strftime('%Y-%m-%d') }}</p>
+        <p>{{ post.content[:150] }}...</p>
+    </article>
+{% else %}
+    <p>No posts yet.</p>
+{% endfor %}
+{% endblock %}
